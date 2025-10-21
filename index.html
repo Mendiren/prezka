@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zostałeś Zhakowany?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://css.gg/css?family=Poppins:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles and animations */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .hacked-text {
+            /* Animation for the "hacked" text */
+            animation: glitch 1s linear infinite, glow 2s ease-in-out infinite alternate;
+            text-shadow:
+                0 0 5px #ff0000,
+                0 0 10px #ff0000,
+                0 0 20px #ff0000,
+                0 0 40px #ff4d4d,
+                0 0 80px #ff4d4d;
+        }
+        .countdown-text {
+             animation: pulse-red 1s ease-in-out infinite;
+        }
+
+        /* Glitch animation effect */
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px, 0) skew(0deg); }
+            4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+            62% { transform: translate(0, 0) skew(5deg); }
+        }
+
+        /* Glowing text animation */
+        @keyframes glow {
+            from {
+                text-shadow:
+                    0 0 5px #ff0000,
+                    0 0 10px #ff0000,
+                    0 0 15px #ff4d4d,
+                    0 0 20px #ff4d4d;
+            }
+            to {
+                text-shadow:
+                    0 0 10px #ff0000,
+                    0 0 20px #ff4d4d,
+                    0 0 30px #ff4d4d,
+                    0 0 40px #ff4d4d;
+            }
+        }
+        
+        @keyframes pulse-red {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow: 0 0 20px #ff1a1a;
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 40px #ff4d4d;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="p-4 flex items-center min-h-screen">
+
+    <!-- Hacked Info Page -->
+    <div id="hacked-info" class="w-full max-w-2xl mx-auto text-center">
+        <!-- "Hacked" title -->
+        <h1 class="hacked-text text-4xl sm:text-5xl font-bold text-red-500 mb-4 select-none">
+            ZOSTAŁEŚ ZHAKOWANY
+        </h1>
+        
+        <!-- Countdown Section -->
+        <div id="countdown-section" class="my-4 text-center fade-in" style="animation-delay: 0.2s;">
+            <p class="text-base text-yellow-300">SYSTEM ZOSTANIE PRZECIĄŻONY ZA:</p>
+            <div id="countdown-timer" class="countdown-text text-7xl sm:text-8xl font-mono font-bold text-red-500 my-1">10</div>
+        </div>
+
+
+        <!-- Device information card -->
+        <div class="fade-in bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-4 text-left shadow-2xl shadow-red-500/10" style="animation-delay: 0.5s;">
+            <h2 class="text-lg font-bold text-green-400 mb-3 font-mono">--[ UJAWNIONE DANE URZĄDZENIA ]--</h2>
+            <div class="space-y-2 text-xs sm:text-sm font-mono">
+                <!-- User Agent -->
+                <div class="grid grid-cols-3 gap-2 items-center">
+                    <span class="text-green-500 font-bold col-span-1">User-Agent:</span>
+                    <span id="userAgent" class="text-gray-300 col-span-2 break-all">Pobieranie...</span>
+                </div>
+                 <!-- IP Address -->
+                 <div class="grid grid-cols-3 gap-2 items-center">
+                    <span class="text-green-500 font-bold col-span-1">Adres IP:</span>
+                    <span id="ipAddress" class="text-gray-300 col-span-2">Pobieranie...</span>
+                </div>
+                <!-- Browser & OS -->
+                <div class="grid grid-cols-3 gap-2 items-center">
+                    <span class="text-green-500 font-bold col-span-1">Przeglądarka:</span>
+                    <span id="platform" class="text-gray-300 col-span-2">Pobieranie...</span>
+                </div>
+                <!-- Screen Resolution -->
+                <div class="grid grid-cols-3 gap-2 items-center">
+                    <span class="text-green-500 font-bold col-span-1">Rozdzielczość:</span>
+                    <span id="resolution" class="text-gray-300 col-span-2">Pobieranie...</span>
+                </div>
+                <!-- Language -->
+                <div class="grid grid-cols-3 gap-2 items-center">
+                    <span class="text-green-500 font-bold col-span-1">Język:</span>
+                    <span id="language" class="text-gray-300 col-span-2">Pobieranie...</span>
+                </div>
+                <!-- Battery Status -->
+                 <div class="grid grid-cols-3 gap-2 items-center">
+                    <span class="text-green-500 font-bold col-span-1">Bateria:</span>
+                    <span id="battery" class="text-gray-300 col-span-2">Pobieranie...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Warning -->
+        <div class="fade-in mt-6 bg-yellow-900/20 border border-yellow-600 rounded-2xl p-4 text-center shadow-lg" style="animation-delay: 1s;">
+            <div class="flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 sm:h-10 sm:w-10 text-yellow-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <div>
+                    <h3 class="font-bold text-yellow-300 text-sm sm:text-base">To żart... ale daje do myślenia.</h3>
+                    <p class="text-yellow-400 mt-1 text-xs sm:text-sm">
+                        Pomyśl dwa razy, zanim zeskanujesz nieznany kod QR.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const countdownTimer = document.getElementById('countdown-timer');
+
+            let countdown = 10;
+            const redirectUrl = 'https://www.canva.com/design/DAG2VqgdC88/P6LN0WulywoYpkaG4I0dLA/view?utm_content=DAG2VqgdC88&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=ha048b27f54';
+
+            // Start countdown
+            const timerInterval = setInterval(() => {
+                countdown--;
+                countdownTimer.textContent = countdown;
+                if (countdown <= 0) {
+                    clearInterval(timerInterval);
+                    window.location.href = redirectUrl;
+                }
+            }, 1000);
+            
+            // Function to fetch device info
+            const fetchDeviceInfo = () => {
+                const getData = (value, fallback = 'Niedostępne') => value || fallback;
+                
+                document.getElementById('userAgent').textContent = getData(navigator.userAgent);
+                document.getElementById('platform').textContent = getData(navigator.platform);
+                document.getElementById('language').textContent = getData(navigator.language);
+                document.getElementById('resolution').textContent = `${screen.width} x ${screen.height}px`;
+
+                fetch('https://api.ipify.org?format=json')
+                    .then(response => response.json())
+                    .then(data => { document.getElementById('ipAddress').textContent = getData(data.ip); })
+                    .catch(() => { document.getElementById('ipAddress').textContent = 'Nie udało się pobrać'; });
+
+                if ('getBattery' in navigator) {
+                    navigator.getBattery().then(battery => {
+                        const update = () => {
+                            const level = Math.round(battery.level * 100);
+                            document.getElementById('battery').textContent = battery.charging ? `Ładowanie (${level}%)` : `${level}%`;
+                        };
+                        update();
+                        battery.addEventListener('levelchange', update);
+                        battery.addEventListener('chargingchange', update);
+                    });
+                } else {
+                     document.getElementById('battery').textContent = 'API Baterii niewspierane';
+                }
+            };
+
+            // Fetch info right away
+            fetchDeviceInfo();
+        });
+    </script>
+
+</body>
+</html>
+
